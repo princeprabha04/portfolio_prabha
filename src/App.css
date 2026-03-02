@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #020408;
+  --bg2: #050d12;
+  --surface: #080f15;
+  --card: #0a1520;
+  --border: rgba(0, 255, 100, 0.1);
+  --border-bright: rgba(0, 255, 100, 0.3);
+  --green: #00ff64;
+  --green-dim: rgba(0, 255, 100, 0.6);
+  --green-glow: rgba(0, 255, 100, 0.15);
+  --text: #c8e6d0;
+  --text-dim: #5a7a64;
+  --text-muted: #3a5a44;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green); }
+
+/* ── GLITCH EFFECT ── */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+.glitch::before {
+  color: #0ff;
+  animation: glitch1 3s infinite linear;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  transform: translateX(-2px);
+}
+.glitch::after {
+  color: #f0f;
+  animation: glitch2 3s infinite linear;
+  clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+  transform: translateX(2px);
+}
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+  91% { transform: translateX(-3px); opacity: 0.8; }
+  93% { transform: translateX(3px); opacity: 0.8; }
+  95% { transform: translateX(-1px); opacity: 0.8; }
+}
+@keyframes glitch2 {
+  0%, 85%, 100% { transform: translateX(0); opacity: 0; }
+  86% { transform: translateX(3px); opacity: 0.8; }
+  88% { transform: translateX(-3px); opacity: 0.8; }
+  90% { transform: translateX(1px); opacity: 0.8; }
+}
+
+/* ── SCANLINE ── */
+.scanline {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,100,0.3), transparent);
+  animation: scanmove 8s linear infinite;
+  z-index: 9999;
+  pointer-events: none;
+}
+@keyframes scanmove {
+  0% { top: -2px; }
+  100% { top: 100vh; }
+}
+
+/* ── MATRIX CANVAS ── */
+.matrix-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s;
+}
+.nav--scrolled {
+  background: rgba(2,4,8,0.95);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(12px);
+}
+.nav_logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+.nav_logo-bracket { color: var(--green); }
+.nav_logo-name { color: var(--text); }
+
+.nav_links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav_link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.nav_link-num { color: var(--green); font-size: 0.6rem; }
+.nav_link:hover,
+.nav_link--active { color: var(--green); }
+
+.nav_cta {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 0.72rem;
+  border: 1px solid var(--border-bright);
+  padding: 0.4rem 1rem;
+  transition: all 0.2s;
+  letter-spacing: 0.1em;
+}
+.nav_cta:hover {
+  background: var(--green-glow);
+  box-shadow: 0 0 20px rgba(0,255,100,0.2);
+  color: var(--green);
+}
+ 
+.section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-header {
+  margin-bottom: 3.5rem;
+}
+
+.section-tag {
+  display: block;
+  color: var(--green);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.6rem;
+}
+
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 6rem 4rem;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0,255,100,0.04) 0%, transparent 60%);
+}
+
+
